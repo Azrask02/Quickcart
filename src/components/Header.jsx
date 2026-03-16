@@ -1,29 +1,20 @@
-function Header({ cartItemCount, onCartClick }) {
-  return (
-    <header
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "20px",
-        background: "linear-gradient(90deg,#7b2ff7,#f107a3)",
-        color: "white"
-      }}
-    >
-      <h1>QuickCart</h1>
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
-      <button
-        onClick={onCartClick}
-        style={{
-          background: "white",
-          border: "none",
-          padding: "10px 15px",
-          borderRadius: "6px",
-          cursor: "pointer"
-        }}
-      >
-        Cart ({cartItemCount})
-      </button>
+function Header() {
+
+  const { cart } = useCart();
+
+  return (
+    <header>
+
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/category/Electronics">Electronics</Link>
+        <Link to="/category/Fashion">Fashion</Link>
+        <Link to="/cart">Cart ({cart.length})</Link>
+      </nav>
+
     </header>
   );
 }
