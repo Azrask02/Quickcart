@@ -1,7 +1,11 @@
+import Header from "./components/Header";
+import ProductList from "./components/ProductList";
+
 function App() {
   return (
     <div>
-      <h1>QuickCart</h1>
+      <Header />
+      <ProductList />
     </div>
   );
 }
